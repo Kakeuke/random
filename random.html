@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Test – Wielkie i małe litery</title>
+
+<style>
+body{
+font-family: Arial;
+text-align:center;
+background:#eef6ff;
+}
+
+#pytanie{
+font-size:42px;
+margin:40px;
+}
+
+button{
+font-size:35px;
+padding:15px 40px;
+margin:20px;
+cursor:pointer;
+}
+
+#info{
+font-size:22px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Sprawdzian – wielkie i małe litery</h1>
+
+<div id="pytanie"></div>
+
+<button id="opcja1" onclick="wybierz(0)"></button>
+<button id="opcja2" onclick="wybierz(1)"></button>
+
+<div id="info"></div>
+
+<script>
+
+let pytania = [
+
+{tekst:"_orze _ałtyckie", poprawne:["M","B"], opcje:[["m","M"],["b","B"]]},
+{tekst:"_orze _ółnocne", poprawne:["M","P"], opcje:[["m","M"],["p","P"]]},
+{tekst:"_an _adeusz", poprawne:["P","T"], opcje:[["p","P"],["t","T"]]},
+{tekst:"_arszawa", poprawne:["W"], opcje:[["w","W"]]},
+{tekst:"_raków", poprawne:["K"], opcje:[["k","K"]]},
+{tekst:"_olska", poprawne:["P"], opcje:[["p","P"]]},
+{tekst:"_uropa", poprawne:["E"], opcje:[["e","E"]]},
+{tekst:"_isła", poprawne:["W"], opcje:[["w","W"]]},
+{tekst:"_atry _odowe", poprawne:["T","N"], opcje:[["t","T"],["n","N"]]},
+{tekst:"_atry _olskie", poprawne:["T","P"], opcje:[["t","T"],["p","P"]]},
+{tekst:"_ezioro _niardwy", poprawne:["J","Ś"], opcje:[["j","J"],["ś","Ś"]]},
+{tekst:"_an _ochanowski", poprawne:["J","K"], opcje:[["j","J"],["k","K"]]},
+{tekst:"_ickiewicz", poprawne:["M"], opcje:[["m","M"]]},
+{tekst:"_rynek w _rakowie", poprawne:["R","K"], opcje:[["r","R"],["k","K"]]},
+{tekst:"_atusz w _rakowie", poprawne:["R","K"], opcje:[["r","R"],["k","K"]]},
+{tekst:"_tatua _olskie", poprawne:["S","P"], opcje:[["s","S"],["p","P"]]},
+{tekst:"_owiat _olski", poprawne:["P","P"], opcje:[["p","P"],["p","P"]]},
+{tekst:"_odłońce", poprawne:["S"], opcje:[["s","S"]]},
+{tekst:"_iemia", poprawne:["Z"], opcje:[["z","Z"]]},
+{tekst:"_iła", poprawne:["W"], opcje:[["w","W"]]}
+
+];
+
+let pytanie = 0;
+let litera = 0;
+let punkty = 0;
+
+function pokaz(){
+
+let p = pytania[pytanie];
+document.getElementById("pytanie").textContent = p.tekst;
+
+let male = p.opcje[litera][0];
+let duze = p.opcje[litera][1];
+
+if(Math.random() < 0.5){
+document.getElementById("opcja1").textContent = male;
+document.getElementById("opcja2").textContent = duze;
+}else{
+document.getElementById("opcja1").textContent = duze;
+document.getElementById("opcja2").textContent = male;
+}
+
+document.getElementById("info").textContent =
+"Pytanie: "+(pytanie+1)+" / "+pytania.length+" | Punkty: "+punkty;
+
+}
+
+function wybierz(n){
+
+let p = pytania[pytanie];
+let wybrana = document.getElementById("opcja"+(n+1)).textContent;
+
+if(wybrana === p.poprawne[litera]){
+punkty++;
+}
+
+litera++;
+
+if(litera >= p.poprawne.length){
+pytanie++;
+litera = 0;
+}
+
+if(pytanie >= pytania.length){
+
+document.getElementById("pytanie").textContent =
+"Koniec testu! Wynik: "+punkty+" punktów";
+
+document.getElementById("opcja1").style.display="none";
+document.getElementById("opcja2").style.display="none";
+document.getElementById("info").textContent="";
+
+return;
+}
+
+pokaz();
+
+}
+
+pokaz();
+
+</script>
+
+</body>
+</html>
